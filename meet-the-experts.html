@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet the Clean & Co. team — the people behind every spotless space." />
+  <title>Meet the Experts | Clean & Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ── Team Section ─────────────────────────────────────────── */
+    #team {
+      padding: 5rem 1.5rem 6rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .team-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(20,40,40,0.22);
+    }
+
+    /* Circular placeholder — replace src with real headshot later */
+    .team-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 1.6rem;
+      background: rgba(242,237,228,0.12);
+      border: 2px solid rgba(242,237,228,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    /* <!-- TODO: Replace .team-avatar with <img src="headshot-name.jpg" ...> when real photos are available --> */
+    .team-avatar .initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: rgba(242,237,228,0.5);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .team-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .team-role {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-pale);
+      margin-bottom: 1.3rem;
+      display: block;
+    }
+    .team-bio {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      text-align: left;
+    }
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+
+    /* ── Values Strip ─────────────────────────────────────────── */
+    #values {
+      padding: 5rem 1.5rem;
+      background: rgba(0,0,0,0.12);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .value-item {
+      padding: 1.8rem 1.4rem;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+    }
+    .value-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .value-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .value-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: rgba(242,237,228,0.15);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── CTA ──────────────────────────────────────────────────── */
+    #team-cta {
+      padding: 5.5rem 1.5rem;
+      text-align: center;
+    }
+    #team-cta h2 { margin-bottom: 0.8rem; }
+    #team-cta p { color: var(--text-muted); max-width: 460px; margin: 0 auto 2rem; }
+
+    @media (max-width: 640px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="team">
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="Clean & Co. — Home">
+          <img src="logo.png" alt="Clean & Co." class="nav-logo-img" />
+        </a>
+        <div class="nav-links">
+          <a href="index.html"            data-nav="home">Home</a>
+          <a href="index.html#services"   data-nav="services">Services</a>
+          <a href="pricing.html"          data-nav="pricing">Pricing</a>
+          <a href="portfolio.html"        data-nav="portfolio">Portfolio</a>
+          <a href="meet-the-experts.html" data-nav="team">Meet the Team</a>
+          <a href="contact.html" class="btn btn-outline nav-cta" data-nav="contact">Contact</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html"            data-nav="home">Home</a>
+      <a href="index.html#services"   data-nav="services">Services</a>
+      <a href="pricing.html"          data-nav="pricing">Pricing</a>
+      <a href="portfolio.html"        data-nav="portfolio">Portfolio</a>
+      <a href="meet-the-experts.html" data-nav="team">Meet the Team</a>
+      <a href="contact.html"          data-nav="contact">Contact</a>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════ HERO BANNER ═════════════════════════ -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label fade-in">Our Team</span>
+      <h1 class="fade-in delay-1">Meet the Experts</h1>
+      <p class="fade-in delay-2">The team behind every spotless space.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ TEAM CARDS ══════════════════════════ -->
+  <section id="team">
+    <div class="container">
+      <div class="team-grid">
+
+        <!-- ── Team Member 1 ──────────────────────────────────── -->
+        <!-- TODO: Replace initials avatar with real headshot:
+             <img src="alex-rivera.jpg" alt="Alex Rivera" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+             inside .team-avatar -->
+        <div class="team-card fade-in delay-1">
+          <div class="team-avatar">
+            <span class="initials">AR</span>
+          </div>
+          <h3>Alex Rivera</h3>
+          <span class="team-role">Co-Founder &amp; Lead Cleaner</span>
+          <p class="team-bio">Alex has spent the better part of a decade perfecting the art of a truly clean home. What started as a passion for organized, peaceful spaces grew into a mission to bring that same calm into every client's life. Alex oversees every job personally, setting the standard for detail-oriented work that Clean &amp; Co. is known for. Whether it's a deep-clean session or a quick Airbnb turnover, Alex's eye for the overlooked is what keeps clients coming back week after week.</p>
+          <div class="team-social">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="9" cy="9" r="3" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="13.5" cy="4.5" r="0.8" fill="#F2EDE4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── Team Member 2 ──────────────────────────────────── -->
+        <!-- TODO: Replace initials avatar with real headshot:
+             <img src="jordan-lee.jpg" alt="Jordan Lee" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+             inside .team-avatar -->
+        <div class="team-card fade-in delay-2">
+          <div class="team-avatar">
+            <span class="initials">JL</span>
+          </div>
+          <h3>Jordan Lee</h3>
+          <span class="team-role">Co-Founder &amp; Client Relations</span>
+          <p class="team-bio">Jordan brings warmth, professionalism, and an obsessive attention to client experience to every interaction at Clean &amp; Co. With a background in hospitality and home design, Jordan understands exactly what guests and homeowners notice — and ensures every space exceeds those expectations. Jordan manages scheduling, coordinates with Airbnb hosts, and is usually the first friendly voice you'll hear when you reach out. Clients often say that working with Jordan feels less like hiring a service and more like having a trusted friend who happens to be exceptional at cleaning.</p>
+          <div class="team-social">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="9" cy="9" r="3" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="13.5" cy="4.5" r="0.8" fill="#F2EDE4"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ VALUES ══════════════════════════════ -->
+  <section id="values">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">How We Work</span>
+        <h2>Our Values</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-item fade-in delay-1">
+          <div class="value-num">01</div>
+          <h4>Detail First</h4>
+          <p>We never rush a clean. Every corner, baseboard, and surface is treated with care.</p>
+        </div>
+        <div class="value-item fade-in delay-2">
+          <div class="value-num">02</div>
+          <h4>Client Trust</h4>
+          <p>We're in your home. That means fully insured, background-checked, and always respectful.</p>
+        </div>
+        <div class="value-item fade-in delay-3">
+          <div class="value-num">03</div>
+          <h4>Reliability</h4>
+          <p>We show up on time, every time. For Airbnb hosts especially, reliability is non-negotiable.</p>
+        </div>
+        <div class="value-item fade-in delay-4">
+          <div class="value-num">04</div>
+          <h4>Communication</h4>
+          <p>You'll always know what's happening. Post-clean reports, easy scheduling, fast responses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ CTA ══════════════════════════════════ -->
+  <section id="team-cta">
+    <div class="container fade-in">
+      <h2>Let's Work Together</h2>
+      <p>Experience the Clean &amp; Co. difference for yourself. Book your first clean today.</p>
+      <a href="contact.html" class="btn btn-cream">Get a Free Quote</a>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ FOOTER ══════════════════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="Clean & Co. — Home">
+            <img src="logo.png" alt="Clean & Co." class="footer-logo-img" />
+          </a>
+          <p>Premium home cleaning and services for Airbnb hosts and homeowners across Greater Los Angeles.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="meet-the-experts.html">Meet the Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="9" cy="9" r="3" stroke="#F2EDE4" stroke-width="1.3"/><circle cx="13.5" cy="4.5" r="0.8" fill="#F2EDE4"/></svg></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M10.5 6.5H12.5V4.5H10.5C9.12 4.5 8 5.62 8 7V8H6.5V10H8V14.5H10V10H12L12.5 8H10V7C10 6.72 10.22 6.5 10.5 6.5Z" stroke="#F2EDE4" stroke-width="1.1" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div style="margin-top:1.2rem;">
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.25rem;">hello@cleanandco.com</p>
+            <p style="font-size:0.88rem;color:var(--text-muted);">(555) 000-0000</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Clean &amp; Co. All rights reserved.</p>
+        <p style="font-size:0.78rem;">Serving Greater Los Angeles &mdash; Insured &amp; Bonded</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const page = document.body.dataset.page;
+      document.querySelectorAll('[data-nav]').forEach(el => { if (el.dataset.nav === page) el.classList.add('active'); });
+    })();
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { mobileNav.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); });
+    });
+    document.addEventListener('click', e => {
+      if (!navbar.contains(e.target) && mobileNav.classList.contains('open')) { mobileNav.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
