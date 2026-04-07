@@ -6,11 +6,11 @@
 
 /* ── Custom Properties ──────────────────────────────────────── */
 :root {
-  --primary:       #536F6F;
-  --primary-dark:  #3d5454;
-  --primary-mid:   #4a6363;
-  --primary-light: #6b8a8a;
-  --primary-pale:  #c4d4d4;
+  --primary:       #5e696b;
+  --primary-dark:  #465051;
+  --primary-mid:   #54605f;
+  --primary-light: #748182;
+  --primary-pale:  #c0cccc;
   --cream:         #F2EDE4;
   --cream-dark:    #e4ddd1;
   --cream-deeper:  #d0c8ba;
